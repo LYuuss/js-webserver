@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/assets/main.css">
+</head>
+<body>
+
+    <header>
+        <h1><%= title %></h1>
+    </header>
+
+    <main>
+        <section class="character-details">
+
+            <h2>Budget de statistiques</h2>
+
+            <p id="stat-sum"><%= sum %></p>
+
+            <p>Budget attendu : <%= budget %></p>
+
+            <% if (sum === budget) { %>
+                <p class="success">Budget respecté</p>
+            <% } else { %>
+                <p class="failure">Budget non respecté</p>
+                <p>Écart : <%= sum - budget %> points</p>
+            <% } %>
+
+            <a href="/">Retour à l'accueil</a>
+
+        </section>
+    </main>
+
+</body>
+</html>

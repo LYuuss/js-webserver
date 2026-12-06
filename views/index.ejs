@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/assets/main.css">
+    <script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1><%= title %></h1>
+        <p>Les personnages de la mythologie grecque</p>
+        <p><%= characters.length %> personnages</p>
+
+        <nav class="navigation">
+
+            <a href="/">Personnages</a>
+
+            <a href="/characters/new">Ajouter un personnage</a>
+
+            <a href="/info">Informations</a>
+
+            <form action="/check_rules" method="POST">
+                <button type="submit">
+                    Vérifier les règles
+                </button>
+            </form>
+
+        </nav>
+    </header>
+
+    <main>
+        <a href="/characters/new">
+            Ajouter un personnage
+        </a>
+        <input
+            id="search"
+            type="search"
+            placeholder="Rechercher un personnage..."
+        >
+
+        <section class="characters">
+
+            <% for (const character of characters) { %>
+
+                <article class="character-card"
+                         data-name="<%= character.name %>">
+
+                    <% if (character.picture) { %>
+                        <img
+                            src="<%= character.picture %>"
+                            alt="<%= character.name %>"
+                        >
+                    <% } %>
+
+                    <h2>
+                        <a href="/characters/<%= character.sub %>">
+                            <%= character.name %>
+                        </a>
+                    </h2>
+
+                    <p>
+                        <%= character.is_deity ? 'Divinité' : 'Humain' %>
+                    </p>
+
+                    <ul>
+                        <li>Force : <%= character.strength %></li>
+                        <li>Beauté : <%= character.beauty %></li>
+                        <li>Politique : <%= character.politics %></li>
+                        <li>Vitalité : <%= character.vitality %></li>
+                    </ul>
+
+                </article>
+
+            <% } %>
+
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1><%= character.name %></h1>
+        <p><%= character.is_deity ? 'Divinité' : 'Humain' %></p>
+    </header>
+
+    <main>
+        <a href="/">Retour aux personnages</a>
+
+        <section class="character-details">
+
+            <% if (character.picture) { %>
+                <img
+                    src="<%= character.picture %>"
+                    alt="<%= character.name %>"
+                >
+            <% } %>
+
+            <h2>Informations</h2>
+
+            <p>Prénom : <%= character.given_name ?? '-' %></p>
+            <p>Nom : <%= character.family_name ?? '-' %></p>
+
+            <h2>Statistiques</h2>
+
+            <ul>
+                <li>Force : <%= character.strength %></li>
+                <li>Beauté : <%= character.beauty %></li>
+                <li>Politique : <%= character.politics %></li>
+                <li>Vitalité : <%= character.vitality %></li>
+            </ul>
+
+            <h2>Relations</h2>
+
+            <% const relations = {
+                parent_subs: 'Parents',
+                sibling_subs: 'Frères et sœurs',
+                love_subs: 'Amour',
+                hate_subs: 'Rivalités',
+                tutelary_deity_subs: 'Divinités tutélaires'
+            }; %>
+
+            <% for (const [field, label] of Object.entries(relations)) { %>
+
+                <h3><%= label %></h3>
+
+                <ul>
+                    <% for (const sub of character[field] ?? []) { %>
+
+                        <% const related = characters.find(c => c.sub === sub); %>
+
+                        <% if (related) { %>
+                            <li>
+                                <a href="/characters/<%= related.sub %>">
+                                    <%= related.name %>
+                                </a>
+                            </li>
+                        <% } %>
+
+                    <% } %>
+                </ul>
+
+            <% } %>
+
+            <a href="/characters/<%= character.sub %>/edit">
+                Modifier
+            </a>
+
+            <h2>Image</h2>
+
+            <form
+                action="/characters/<%= character.sub %>/picture"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+                <input
+                    type="file"
+                    name="picture"
+                    accept="image/png,image/jpeg,image/webp"
+                    required
+                >
+
+                <button type="submit">
+                    Téléverser l'image
+                </button>
+            </form>
+
+            <h2>Suppression</h2>
+
+            <form
+                action="/characters/<%= character.sub %>"
+                method="POST"
+            >
+                <input type="hidden" name="_method" value="DELETE">
+
+                <button type="submit" class="danger">
+                    Supprimer
+                </button>
+            </form>
+
+        </section>
+    </main>
+
+</body>
+</html>
+

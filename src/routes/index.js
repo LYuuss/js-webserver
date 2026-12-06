@@ -1,0 +1,24 @@
+import express from 'express';
+import CharacterService from '../services/characterService.js';
+
+function createIndexRouter(filePath, picturesDirectory) {
+    const router = express.Router();
+
+    const service = new CharacterService(
+        filePath,
+        picturesDirectory
+    );
+
+    router.get('/', async (req, res) => {
+        const characters = await service.getAll();
+
+        res.render('index', {
+            title: 'Les uniques LYuuss',
+            characters
+        });
+    });
+
+    return router;
+}
+
+export default createIndexRouter;

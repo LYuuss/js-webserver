@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1><%= title %></h1>
+    </header>
+
+    <main>
+        <a href="/">Retour à l'accueil</a>
+
+        <form
+            method="POST"
+            action="<%= editing
+                ? `/characters/${character.sub}`
+                : '/characters' %>"
+        >
+
+            <label>
+                Nom du personnage
+                <input
+                    type="text"
+                    name="name"
+                    value="<%= character.name ?? '' %>"
+                    required
+                >
+            </label>
+
+            <label>
+                Nom de famille
+                <input
+                    type="text"
+                    name="family_name"
+                    value="<%= character.family_name ?? '' %>"
+                >
+            </label>
+
+            <label>
+                Prénom
+                <input
+                    type="text"
+                    name="given_name"
+                    value="<%= character.given_name ?? '' %>"
+                >
+            </label>
+
+            <label>
+                Nature
+                <select name="is_deity">
+                    <option value="false"
+                        <%= !character.is_deity ? 'selected' : '' %>>
+                        Humain
+                    </option>
+
+                    <option value="true"
+                        <%= character.is_deity ? 'selected' : '' %>>
+                        Divinité
+                    </option>
+                </select>
+            </label>
+
+            <% const stats = {
+                strength: 'Force',
+                beauty: 'Beauté',
+                politics: 'Politique',
+                vitality: 'Vitalité'
+            }; %>
+
+            <% for (const [field, label] of Object.entries(stats)) { %>
+                <label>
+                    <%= label %>
+
+                    <input
+                        type="number"
+                        name="<%= field %>"
+                        min="0"
+                        max="<%= character.is_deity ? 100 : 60 %>"
+                        value="<%= character[field] ?? 0 %>"
+                        required
+                    >
+                </label>
+            <% } %>
+
+            <% const relations = {
+                parent_subs: 'Parents',
+                sibling_subs: 'Frères et sœurs',
+                love_subs: 'Amour',
+                hate_subs: 'Rivalités',
+                tutelary_deity_subs: 'Divinités tutélaires'
+            }; %>
+
+            <% for (const [field, label] of Object.entries(relations)) { %>
+
+                <fieldset class="relation-group">
+
+                    <legend><%= label %></legend>
+
+                    <div class="relation-options">
+
+                        <% for (const candidate of characters) { %>
+
+                            <% if (candidate.sub === character.sub) continue; %>
+
+                            <% if (
+                                field === 'tutelary_deity_subs' &&
+                                !candidate.is_deity
+                            ) continue; %>
+
+                            <label class="relation-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="<%= field %>"
+                                    value="<%= candidate.sub %>"
+                                    <%= (character[field] ?? [])
+                                        .includes(candidate.sub)
+                                        ? 'checked'
+                                        : '' %>
+                                >
+
+                                <%= candidate.name %>
+
+                            </label>
+
+                        <% } %>
+
+                    </div>
+
+                </fieldset>
+
+            <% } %>
+
+            <% if (editing) { %>
+
+                <button type="submit" name="_method" value="PATCH">
+                    Enregistrer les modifications
+                </button>
+
+                <button type="submit" name="_method" value="PUT">
+                    Remplacer entièrement (supprime l'image)
+                </button>
+
+            <% } else { %>
+
+                <button type="submit">
+                    Créer le personnage
+                </button>
+
+            <% } %>
+
+        </form>
+    </main>
+
+</body>
+</html>
+
