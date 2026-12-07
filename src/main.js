@@ -39,10 +39,8 @@ await fs.mkdir(getDataDirectory(), {
 });
 
 try {
-    await fs.writeFile(
-        getCharactersFilePath(),
-        '[]',
-        { flag: 'wx' }
+    await fs.mkdir( getCharactersFilePath(),
+        
     );
 } catch (error) {
     if (error.code !== 'EEXIST') {
@@ -51,11 +49,10 @@ try {
 }
 
 try {
-    await fs.writeFile(
-        getPicturesDirectory(),
-        '[]',
-        { flag: 'wx' }
-    );
+    await fs.mkdir(
+        getPicturesDirectory(),{ 
+        recursive:true 
+    });
 } catch (error) {
     if (error.code !== 'EEXIST') {
         throw error;

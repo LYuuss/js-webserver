@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/assets/main.css">
+</head>
+<body>
+
+    <header>
+        <h1><%= title %></h1>
+        <p>Affrontement entre deux équipes</p>
+    </header>
+
+    <main>
+        <a href="/">Retour à l'accueil</a>
+
+        <form action="/fight" method="POST">
+
+            <label>
+                Serveur de l'équipe 1
+
+                <input
+                    type="url"
+                    name="team_1_base_url"
+                    placeholder="http://localhost:8080"
+                    value="<%= team1 ?? '' %>"
+                    required
+                >
+            </label>
+
+            <label>
+                Serveur de l'équipe 2
+
+                <input
+                    type="url"
+                    name="team_2_base_url"
+                    placeholder="http://localhost:8082"
+                    value="<%= team2 ?? '' %>"
+                    required
+                >
+            </label>
+
+            <button type="submit">
+                Lancer la bataille
+            </button>
+        </form>
+
+        <% if (error) { %>
+            <p class="failure"><%= error %></p>
+        <% } %>
+
+        <% if (result) { %>
+
+            <section class="battle-summary">
+
+                <% for (const key of ['team_1', 'team_2']) { %>
+
+                    <% const team = result[key]; %>
+
+                    <article class="battle-team">
+
+                        <h2><%= team.name %></h2>
+
+                        <p>
+                            <%= key === 'team_1'
+                                ? 'Équipe 1'
+                                : 'Équipe 2' %>
+                        </p>
+
+                        <p>
+                            Temps : <%= team.duration_ms.toFixed(3) %> ms
+                        </p>
+
+                        <p>Humains : <%= team.rules.humans %></p>
+                        <p>Divinités : <%= team.rules.deities %></p>
+                        <p>Budget : <%= team.rules.sum %> / 4800</p>
+
+                        <% if (team.rules.valid) { %>
+                            <p class="success">Équipe conforme</p>
+                        <% } else { %>
+                            <ul class="failure">
+                                <% for (const error of team.rules.errors) { %>
+                                    <li><%= error %></li>
+                                <% } %>
+                            </ul>
+                        <% } %>
+
+                        <p class="battle-score">
+                            <%= result.wins[key] %>
+                        </p>
+
+                    </article>
+
+                <% } %>
+
+            </section>
+
+            <section class="battle-result">
+
+                <% if (result.winner) { %>
+
+                    <h2 class="success">
+                        Victoire de l'équipe
+                        <%= result.winner === 'team_1' ? '1' : '2' %>
+                        — <%= result[result.winner].name %>
+                    </h2>
+
+                <% } else if (
+                    result.status === 'double_disqualification'
+                ) { %>
+
+                    <h2>Les deux équipes sont disqualifiées</h2>
+
+                <% } else { %>
+
+                    <h2>Match nul</h2>
+
+                <% } %>
+
+                <% if (result.status === 'disqualification') { %>
+                    <p>Victoire par disqualification</p>
+                <% } %>
+
+            </section>
+
+            <% if (result.matches.length > 0) { %>
+
+                <h2>Détail des neuf duels</h2>
+
+                <div class="table-container">
+                    <table class="battle-table">
+
+                        <thead>
+                            <tr>
+                                <th>Match</th>
+                                <th>Statistique</th>
+                                <th>Équipe 1</th>
+                                <th>Calcul E1</th>
+                                <th>Équipe 2</th>
+                                <th>Calcul E2</th>
+                                <th>Vainqueur</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% for (const match of result.matches) { %>
+
+                                <tr>
+                                    <td><%= match.round %></td>
+
+                                    <td><%= match.property %></td>
+
+                                    <td><%= match.team_1.name %></td>
+
+                                    <td>
+                                        <%= match.team_1.percentage %>
+                                        /
+                                        <%= match.team_1.duration_ms.toFixed(3) %>
+                                        =
+                                        <%= match.team_1.score.toFixed(4) %>
+                                    </td>
+
+                                    <td><%= match.team_2.name %></td>
+
+                                    <td>
+                                        <%= match.team_2.percentage %>
+                                        /
+                                        <%= match.team_2.duration_ms.toFixed(3) %>
+                                        =
+                                        <%= match.team_2.score.toFixed(4) %>
+                                    </td>
+
+                                    <td>
+                                        <%= match.winner === 'team_1'
+                                            ? 'Équipe 1'
+                                            : match.winner === 'team_2'
+                                                ? 'Équipe 2'
+                                                : 'Égalité' %>
+                                    </td>
+                                </tr>
+
+                            <% } %>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <p>Matchs nuls : <%= result.wins.draws %></p>
+
+            <% } %>
+
+        <% } %>
+
+    </main>
+</body>
+</html>
+
