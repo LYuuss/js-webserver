@@ -8,8 +8,8 @@ import infoRouter from './routes/info.js';
 import createCharactersRouter from './routes/characters.js';
 import createPicturesRouter from './routes/pictures.js'
 import createCheckRulesRouter from './routes/checkRules.js';
-
 import methodOverride from 'method-override';
+import cachePolicy from './middlewares/cachePolicy.js';
 
 function createApp(filePath, picturesDirectory){
   var app = express();
@@ -17,7 +17,8 @@ function createApp(filePath, picturesDirectory){
   // view engine setup
   app.set('views', path.join(import.meta.dirname, '..', 'views'));
   app.set('view engine', 'ejs');
-
+  
+  app.use(cachePolicy);
   app.use(logger('dev'));
   app.use(express.urlencoded({ extended: false }));
 
@@ -33,7 +34,10 @@ function createApp(filePath, picturesDirectory){
   app.use(
       '/assets',
       express.static(
-          path.join(import.meta.dirname, '..', 'public', 'dist')
+          path.join(import.meta.dirname, '..', 'public', 'dist'),
+          {
+              cacheControl: false
+          }
       )
   );
 
