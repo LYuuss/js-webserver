@@ -8,6 +8,7 @@
     "start:watch": "node --watch-path=./src src/main.js",
     "start:seeds": "node src/main.js --seeds",
     "test:ci": "node --test",
+    "test": "node --test",
     "build": "vite build"
   },
   "dependencies": {

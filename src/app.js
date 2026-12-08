@@ -8,6 +8,7 @@ import infoRouter from './routes/info.js';
 import createCharactersRouter from './routes/characters.js';
 import createPicturesRouter from './routes/pictures.js'
 import createCheckRulesRouter from './routes/checkRules.js';
+import createFightRouter from './routes/fight.js';
 import methodOverride from 'method-override';
 import cachePolicy from './middlewares/cachePolicy.js';
 
@@ -46,6 +47,7 @@ function createApp(filePath, picturesDirectory){
   app.use('/characters', createCharactersRouter(filePath, picturesDirectory));
   app.use('/pictures', createPicturesRouter(picturesDirectory));
   app.use('/check_rules', createCheckRulesRouter(filePath));
+  app.use('/fight', createFightRouter());
 
   // catch 404 and forward to error handler
   app.use(function(req, res, next) {
