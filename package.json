@@ -18,7 +18,8 @@
     "http-errors": "1.6.3",
     "method-override": "3.0.0",
     "morgan": "1.12.1",
-    "multer": "2.5.0"
+    "multer": "2.5.0",
+    "proper-lockfile": "4.1.2"
   },
   "devDependencies": {
     "vite": "8.4.1"

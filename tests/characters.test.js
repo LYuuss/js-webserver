@@ -66,6 +66,23 @@ async function submitForm(url, body) {
     });
 }
 
+const pngImage = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
+    'base64'
+);
+
+function makePictureForm() {
+    const form = new FormData();
+
+    form.append(
+        'picture',
+        new Blob([pngImage], { type: 'image/png' }),
+        'achille.png'
+    );
+
+    return form;
+}
+
 test('GET / affiche les personnages en HTML', async (t) => {
     const { urlRoot, service } = await createTestApp(t);
 
@@ -311,5 +328,76 @@ test('POST /characters/:id/picture ajoute une image', async (t) => {
     assert.deepStrictEqual(
         Buffer.from(await imageResponse.arrayBuffer()),
         image
+    );
+});
+
+test('Deux modifications simultanées ne laissent aucune image orpheline', async (t) => {
+    const {
+        filePath,
+        urlRoot,
+        service,
+        picturesDirectory
+    } = await createTestApp(t);
+
+    const achille = await service.create(
+        makeCharacter(),
+        {
+            mimetype: 'image/png',
+            size: pngImage.length,
+            buffer: pngImage
+        }
+    );
+
+    const url = `${urlRoot}/characters/${achille.sub}/picture`;
+
+    const responses = await Promise.all([
+        submitForm(url, makePictureForm()),
+        submitForm(url, makePictureForm())
+    ]);
+
+    for (const response of responses) {
+        assert.equal(response.status, 303);
+
+        assert.equal(
+            response.headers.get('location'),
+            `/characters/${achille.sub}`
+        );
+    }
+
+    const persisted = await findBySub(
+        achille.sub,
+        filePath
+    );
+
+    assert.notEqual(persisted.picture, achille.picture);
+
+    const files = await fs.readdir(picturesDirectory);
+
+    assert.deepStrictEqual(files, [
+        path.basename(persisted.picture)
+    ]);
+});
+
+test('Un échec de persistance ne laisse pas une image orpheline', async (t) => {
+    const { filePath, picturesDirectory } =
+        await createTestApp(t);
+
+    const service = new CharacterService(
+        path.join(path.dirname(filePath), 'inexistant.json'),
+        picturesDirectory
+    );
+
+    await assert.rejects(
+        service.create(makeCharacter(), {
+            mimetype: 'image/png',
+            size: pngImage.length,
+            buffer: pngImage
+        }),
+        { code: 'ENOENT' }
+    );
+
+    assert.deepStrictEqual(
+        await fs.readdir(picturesDirectory),
+        []
     );
 });
