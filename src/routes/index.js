@@ -1,5 +1,5 @@
 import express from 'express';
-import CharacterService from '../services/characterService.js';
+import CharacterService from '@e12110037/js-npmpackage/server/services/characterService.js';
 
 function createIndexRouter(filePath, picturesDirectory) {
     const router = express.Router();
