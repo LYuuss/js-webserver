@@ -18,6 +18,15 @@ function createIndexRouter(filePath, picturesDirectory) {
         });
     });
 
+    router.get('/graph', async (req, res) => {
+        const characters = await service.getAll();
+
+        res.render('graph', {
+            title: 'Graphe des relations',
+            characters
+        });
+    });
+
     return router;
 }
 

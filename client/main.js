@@ -1,4 +1,5 @@
 import './style.css';
+import { renderGraph } from './lib/character_graph_lib.js';
 
 const search = document.querySelector('#search');
 
@@ -38,4 +39,14 @@ for (const form of deleteForms) {
             event.preventDefault();
         }
     });
+}
+
+const graphContainer = document.querySelector('#character-graph');
+
+if (graphContainer) {
+    const characters = JSON.parse(
+        graphContainer.dataset.characters
+    );
+
+    renderGraph(graphContainer, characters, 1200, 850);
 }

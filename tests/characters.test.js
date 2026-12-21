@@ -401,3 +401,38 @@ test('Un échec de persistance ne laisse pas une image orpheline', async (t) => 
         []
     );
 });
+
+test('GET /graph affiche les données du graphe en HTML', async (t) => {
+    const { urlRoot, service } = await createTestApp(t);
+
+    const zeus = await service.create(
+        makeCharacter({
+            name: 'Zeus',
+            is_deity: true
+        })
+    );
+
+    const achille = await service.create(
+        makeCharacter({
+            tutelary_deity_subs: [zeus.sub]
+        })
+    );
+
+    const response = await fetch(`${urlRoot}/graph`);
+
+    assert.equal(response.status, 200);
+
+    assert.match(
+        response.headers.get('content-type'),
+        /^text\/html/
+    );
+
+    const html = await response.text();
+
+    assert.match(html, /id="character-graph"/);
+    assert.match(html, /data-characters="[^"]+"/);
+    assert.match(html, /tutelary_deity_subs/);
+
+    assert.ok(html.includes(zeus.sub));
+    assert.ok(html.includes(achille.sub));
+});

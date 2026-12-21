@@ -240,3 +240,16 @@ a:hover {
     background: #f8fafc;
 }
 
+.graph-container {
+    width: 100%;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+}
+
+.graph-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/assets/main.css">
+    <script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1><%= title %></h1>
+
+        <nav class="navigation">
+            <a href="/">Personnages</a>
+            <a href="/graph">Graphe des relations</a>
+            <a href="/fight">Arène des combats</a>
+        </nav>
+    </header>
+
+    <main>
+        <p>
+            Déplace les personnages et utilise la molette
+            pour zoomer dans le graphe.
+        </p>
+
+        <div
+            id="character-graph"
+            class="graph-container"
+            data-characters="<%= JSON.stringify(characters) %>"
+        ></div>
+
+        <noscript>
+            JavaScript est nécessaire pour afficher le graphe.
+        </noscript>
+    </main>
+
+</body>
+</html>

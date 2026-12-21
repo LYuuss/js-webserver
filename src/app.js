@@ -1,6 +1,6 @@
 import createError from 'http-errors';
 import express from 'express';
-import path from 'path';
+import path from 'node:path';
 import logger from 'morgan';
 
 import createIndexRouter from './routes/index.js';
