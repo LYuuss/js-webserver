@@ -40,3 +40,6 @@ requete.txt
 #webserver
 data/
 public/dist/
+.env
+.env.*
+!.env.example

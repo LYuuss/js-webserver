@@ -2,7 +2,7 @@ import express from 'express';
 import multer from 'multer';
 import createError from 'http-errors';
 
-import CharacterService from '../services/characterService.js';
+import CharacterService from '@e12110037/js-npmpackage/server/services/characterService.js';
 import { normalizeCharacterForm } from '../utils/normalizeCharacterForm.js';
 
 function createCharactersRouter(filePath, picturesDirectory) {

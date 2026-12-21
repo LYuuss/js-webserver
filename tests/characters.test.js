@@ -7,8 +7,8 @@ import os from 'node:os';
 import { createApp } from '../src/app.js';
 import { startTestServer } from '../test-utils/startTestServer.js';
 
-import CharacterService from '../src/services/characterService.js';
-import { findAll, findBySub } from '../src/repositories/characterRepository.js';
+import CharacterService from '@e12110037/js-npmpackage/server/services/characterService.js';
+import { findAll, findBySub } from '@e12110037/js-npmpackage/server/repositories/characterRepository.js';
 
 async function createTestApp(t) {
     const directory = await fs.mkdtemp(

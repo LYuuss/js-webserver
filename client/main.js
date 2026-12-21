@@ -1,5 +1,5 @@
 import './style.css';
-import { renderGraph } from './lib/character_graph_lib.js';
+import { renderGraph } from '@e12110037/js-npmpackage/graph';
 
 const search = document.querySelector('#search');
 

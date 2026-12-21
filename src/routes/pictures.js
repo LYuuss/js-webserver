@@ -1,6 +1,6 @@
 import express from 'express';
 import path from 'node:path';
-import PictureService from '../services/pictureService.js';
+import PictureService from '@e12110037/js-npmpackage/server/services/pictureService.js';
 import createError from 'http-errors';
 
 function createPicturesRouter(directory) {
