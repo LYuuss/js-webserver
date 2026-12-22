@@ -39,8 +39,10 @@ await fs.mkdir(getDataDirectory(), {
 });
 
 try {
-    await fs.mkdir( getCharactersFilePath(),
-        
+    await fs.writeFile(
+        getCharactersFilePath(),
+        '[]',
+        { flag: 'wx' }
     );
 } catch (error) {
     if (error.code !== 'EEXIST') {
